@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book vault app</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="head">
+        <h1>Book Vault</h1>
+    </div>
+    <div class="con">
+        <div class="divcon">
+           <h1>To Kill a Mockingbird</h1>
+           <h4>Harper Lee</h4>
+           <h4>A timeless classic set in the 1930s American South, it follows young Scout Finch as she witnesses her father,
+             Atticus, defend a Black man falsely accused of a crime. 
+            The novel explores themes of justice, morality, and the loss of innocence..</h4>
+           <button onclick="closed(event)">Close</button>
+        </div>
+    </div>
+    <div class="overlay"></div>
+       <div class="popup">
+         <h2>Add Book</h2>
+         <form>
+            <input placeholder="Book Name" id="name" type="text" value="">
+            <input placeholder="Author Name" id="author" type="text" value="">
+            <textarea placeholder="Description" id="descrip"></textarea>
+            <button id="adding">Add</button>
+            <button id="cancelpage">Cancel</button>
+         </form>
+       </div>
+    <button id="add" class="add-bt">+</button>
+
+    <script>
+
+        var over=document.querySelector(".overlay");
+        var pop=document.querySelector(".popup")
+        var ad=document.getElementById("add")
+
+        ad.addEventListener("click",function(){
+            over.style.display="block";
+            pop.style.display="block";
+        })
+
+        var cancel=document.getElementById("cancelpage")
+        cancel.addEventListener("click",function(event){
+            event.preventDefault();
+            over.style.display="none";
+            pop.style.display="none";
+        })
+
+        var box=document.querySelector(".con");
+        var bkname=document.getElementById("name");
+        var bkauthor=document.getElementById("author");
+        var bkdes=document.getElementById("descrip");
+        var a=document.getElementById("adding");
+
+        a.addEventListener("click",function(event){
+            event.preventDefault();
+            var d=document.createElement("div")
+            d.setAttribute("class","divcon");
+
+            d.innerHTML=
+            `<h1>${bkname.value}</h1>
+            <h4>${bkauthor.value}</h4>
+            <h4>${bkdes.value}</h4>
+            <button onclick="closed(event)">Close</button>`
+
+            box.append(d);
+             
+            over.style.display="none";
+            pop.style.display="none";
+            document.querySelector("form").reset();
+        })
+
+        function closed(event){
+            event.target.parentElement.remove();     
+        }
+    </script>
+</body>
+</html>
